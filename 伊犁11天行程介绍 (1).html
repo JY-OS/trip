@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>寻空野境 · 伊犁河谷11天</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0a;font-family:-apple-system,'PingFang SC','Noto Serif SC','STSong',Georgia,serif}
+.slides{width:100%;height:100%;position:relative}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;display:flex;flex-direction:column;justify-content:center;padding:40px 28px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.slide.active{opacity:1;z-index:2}
+.slide.prev{opacity:0;z-index:1}
+
+/* BACKGROUNDS */
+.bg-hero{background:linear-gradient(135deg,#0c1524 0%,#163a2a 30%,#1a5c3a 60%,#2a7048 100%)}
+.bg-lake{background:linear-gradient(160deg,#0a2e4a 0%,#0d4a6e 40%,#1a6b8a 70%,#2a8baa 100%)}
+.bg-lavender{background:linear-gradient(145deg,#2d1b4e 0%,#4a2d6e 40%,#6b3fa0 70%,#8b5fc0 100%)}
+.bg-grass{background:linear-gradient(150deg,#1a3a1a 0%,#2a5a2a 40%,#3a7a3a 70%,#4a9a4a 100%)}
+.bg-sunset{background:linear-gradient(140deg,#3a1a0a 0%,#6a3a1a 40%,#9a5a2a 70%,#ca8a4a 100%)}
+.bg-night{background:linear-gradient(155deg,#0a0a2a 0%,#1a1a4a 40%,#2a2a6a 70%,#0a0a2a 100%)}
+.bg-forest{background:linear-gradient(145deg,#0a2a1a 0%,#1a4a2a 40%,#2a6a3a 60%,#1a4a2a 100%)}
+.bg-warm{background:linear-gradient(150deg,#2a1a0a 0%,#4a3a1a 40%,#6a5a2a 70%,#8a7a3a 100%)}
+.bg-road{background:linear-gradient(135deg,#1a1a2a 0%,#2a3a4a 40%,#3a5a6a 70%,#2a3a4a 100%)}
+.bg-gold{background:linear-gradient(155deg,#1a1508 0%,#2a2510 40%,#4a4520 70%,#6a6530 100%)}
+.bg-snow{background:linear-gradient(160deg,#1a2a3a 0%,#2a4a5a 40%,#3a6a7a 70%,#4a8a9a 100%)}
+.bg-end{background:linear-gradient(135deg,#0c1524 0%,#163a2a 40%,#c6a24a 100%)}
+
+.tag{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:16px}
+.tag-gold{background:rgba(198,162,74,.2);color:#c6a24a;border:1px solid rgba(198,162,74,.3)}
+.tag-white{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.15)}
+
+h1{font-size:32px;font-weight:900;color:#fff;line-height:1.3;margin-bottom:8px}
+h2{font-size:24px;font-weight:900;color:#fff;line-height:1.4;margin-bottom:12px}
+h3{font-size:18px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:16px}
+
+.subtitle{font-size:15px;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:20px}
+.gold{color:#c6a24a}
+.accent{color:#6ecf8a}
+
+.day-badge{display:inline-block;padding:5px 14px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;margin-bottom:10px}
+.day-green{background:rgba(81,140,78,.4)}
+.day-blue{background:rgba(37,99,160,.4)}
+.day-purple{background:rgba(106,27,154,.4)}
+.day-gold{background:rgba(198,162,74,.4)}
+
+.point{font-size:16px;color:rgba(255,255,255,.85);line-height:2;padding-left:20px;position:relative;margin-bottom:2px}
+.point::before{content:"·";position:absolute;left:4px;color:#c6a24a;font-weight:900;font-size:20px}
+
+.card{background:rgba(255,255,255,.06);border-radius:14px;padding:16px 18px;margin-top:12px;border:1px solid rgba(255,255,255,.08)}
+.card-title{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:8px;font-weight:700}
+.card-body{font-size:15px;color:rgba(255,255,255,.8);line-height:1.9}
+
+.price-box{background:rgba(198,162,74,.12);border:1.5px solid rgba(198,162,74,.25);border-radius:14px;padding:18px;margin-top:16px}
+.price-row{display:flex;justify-content:space-between;font-size:15px;color:rgba(255,255,255,.7);line-height:2.2}
+.price-total{border-top:2px solid rgba(198,162,74,.3);margin-top:8px;padding-top:8px;font-size:20px;font-weight:900;color:#c6a24a}
+
+.emoji-big{font-size:48px;margin-bottom:12px;display:block}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 20px 28px;background:linear-gradient(transparent,rgba(0,0,0,.7) 40%)}
+.nav-btn{padding:10px 24px;border-radius:24px;border:none;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(10px)}
+.nav-prev{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+.nav-next{background:rgba(198,162,74,.8);color:#0c1524}
+.nav-dots{display:flex;gap:5px}
+.dot{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2)}
+.dot.on{background:#c6a24a;width:18px}
+.page-num{font-size:12px;color:rgba(255,255,255,.35);position:fixed;top:16px;right:16px;z-index:100}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.compare-card{background:rgba(255,255,255,.06);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,.08)}
+.compare-card h4{font-size:15px;color:#c6a24a;font-weight:700;margin-bottom:6px}
+.compare-card p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.7}
+
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.act-item{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;text-align:center}
+.act-item .icon{font-size:24px;margin-bottom:4px}
+.act-item .name{font-size:13px;color:rgba(255,255,255,.8);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="page-num" id="pageNum">1 / 14</div>
+
+<div class="slides" id="slides">
+
+<!-- SLIDE 1: COVER -->
+<div class="slide bg-hero active">
+ <span class="tag tag-gold">2026.6.23 — 7.03 · 6个家庭 · 14人</span>
+ <h1>寻空野境<br><span class="gold">深度伊犁河谷11天</span></h1>
+ <h3>赛里木湖 · 薰衣草 · 琼库什台 · 库尔德宁 · 那拉提 · 独库公路</h3>
+ <div class="subtitle">
+  4台房车/奔驰/商务车+专业司机+领队<br>
+  无人机航拍 · 单反跟拍 · 全程天幕露营装备<br>
+  <span class="gold">← 左右滑动翻页 →</span>
+ </div>
+</div>
+
+<!-- SLIDE 2: WHY RV -->
+<div class="slide bg-road">
+ <span class="emoji-big">🚐</span>
+ <h2>车型选择</h2>
+ <div class="subtitle">一家一辆车 · 4-5人一车 · 领队全程陪同 · 可自驾进景区</div>
+ <div class="card" style="margin-top:0;border-color:rgba(198,162,74,.3)">
+  <div class="card-body"><span class="gold" style="font-size:18px;font-weight:900">🚐 高端房车</span><br>¥3,000/天 · 空间最大 · 路上能睡能上厕所 · 孩子最舒服</div>
+ </div>
+ <div class="card">
+  <div class="card-body"><span class="gold" style="font-size:18px;font-weight:900">🚗 奔驰商务车</span><br>¥2,100/天 · 豪华舒适 · 适合追求品质的家庭</div>
+ </div>
+ <div class="card">
+  <div class="card-body"><span class="gold" style="font-size:18px;font-weight:900">🚙 头等舱商务车</span><br>¥1,900/天 · 航空座椅 · 性价比高</div>
+ </div>
+ <div class="card">
+  <div class="card-title">💡 为什么推荐房车？</div>
+  <div class="card-body" style="font-size:14px">新疆路远·可能堵车·洗手间不方便。房车上孩子能睡能上厕所，晚上照常住酒店。</div>
+ </div>
+</div>
+
+<!-- SLIDE 3: ROUTE -->
+<div class="slide bg-gold">
+ <span class="tag tag-gold">完整路线</span>
+ <h2>11天行程一览</h2>
+ <div style="font-size:14px;color:rgba(255,255,255,.75);line-height:2.4">
+  <span class="gold">D1</span> 6.23 乌鲁木齐 · 接机休整<br>
+  <span class="gold">D2</span> 6.24 乌鲁木齐→赛里木湖 🐴草原野骑<br>
+  <span class="gold">D3</span> 6.25 赛里木湖 ⛵帆船·果子沟航拍<br>
+  <span class="gold">D4</span> 6.26 温泉私汤·薰衣草纯露🌸·果园采摘<br>
+  <span class="gold">D5</span> 6.27 伊宁·琼库什台·六星街喀赞其<br>
+  <span class="gold">D6</span> 6.28 琼库什台·溪边骑马🐴·八卦城<br>
+  <span class="gold">D7</span> 6.29 库尔德宁·云杉林·童话梦境<br>
+  <span class="gold">D8</span> 6.30 那拉提空中草原🌻·牧民家访<br>
+  <span class="gold">D9</span> 7.01 那拉提河谷·盘龙古道<br>
+  <span class="gold">D10</span> 7.02 唐布拉百里画廊·独库公路<br>
+  <span class="gold">D11</span> 7.03 乌鲁木齐送机 ✈️
+ </div>
+</div>
+
+<!-- SLIDE 4: D1-2 -->
+<div class="slide bg-lake">
+ <span class="day-badge day-blue">Day 1-2 · 6.23-24</span>
+ <h2>💎 赛里木湖<br><span style="font-size:16px;color:rgba(255,255,255,.5)">大西洋的最后一滴眼泪</span></h2>
+ <div class="point">D1 乌鲁木齐接机 · 推荐大巴扎</div>
+ <div class="point">D2 乌鲁木齐→赛里木湖</div>
+ <div class="point">🐴 草原野骑体验</div>
+ <div class="point">湖边漫步 · 橘子日落</div>
+ <div class="point">🌌 夜晚银河星空（零光污染！）</div>
+ <div class="card">
+  <div class="card-title">🏨 住宿推荐</div>
+  <div class="card-body">万豪AC酒店 · 凯悦逸扉(2026新开) · 星空营地</div>
+ </div>
+</div>
+
+<!-- SLIDE 5: D3 -->
+<div class="slide bg-night">
+ <span class="day-badge day-blue">Day 3 · 6.25</span>
+ <h2>⛵ 赛湖帆船 · 果子沟</h2>
+ <svg viewBox="0 0 400 120" style="width:100%;max-width:400px;margin:8px 0"><path d="M0,80 Q50,30 100,60 Q150,90 200,50 Q250,20 300,55 Q350,85 400,40 L400,120 L0,120Z" fill="rgba(26,107,138,.4)"/><path d="M0,90 Q80,50 160,75 Q240,100 320,60 Q380,40 400,55 L400,120 L0,120Z" fill="rgba(42,139,170,.3)"/><path d="M180,30 L195,70 L165,70Z" fill="rgba(255,255,255,.15)"/><path d="M195,30 L195,70" stroke="rgba(255,255,255,.2)" stroke-width="1"/></svg>
+ <div class="point">赛里木湖环湖 · ⛵帆船逐浪</div>
+ <div class="point">果子沟悬石航拍📸</div>
+ <div class="point">雪山下私汤温泉♨️</div>
+ <div class="card">
+  <div class="card-title">🏨 第二晚惊喜</div>
+  <div class="card-body">温泉县顶奢酒店 · 雪山脚下泡私汤 · 孩子们最爱</div>
+ </div>
+</div>
+
+<!-- SLIDE 6: D4 FOREST PICNIC -->
+<div class="slide bg-lavender">
+ <span class="day-badge day-purple">Day 4 · 6.26</span>
+ <h2>🌸 霍城薰衣草<br><span style="font-size:16px;color:rgba(255,255,255,.5)">新疆最大薰衣草庄园 · 花期正好！</span></h2>
+ <svg viewBox="0 0 400 100" style="width:100%;max-width:400px;margin:8px 0"><rect x="0" y="60" width="400" height="40" fill="rgba(107,63,160,.2)" rx="4"/><circle cx="60" cy="45" r="12" fill="rgba(180,130,255,.3)"/><circle cx="90" cy="40" r="10" fill="rgba(180,130,255,.25)"/><circle cx="120" cy="48" r="11" fill="rgba(180,130,255,.35)"/><circle cx="160" cy="42" r="13" fill="rgba(180,130,255,.28)"/><circle cx="200" cy="46" r="10" fill="rgba(180,130,255,.32)"/><circle cx="240" cy="40" r="12" fill="rgba(180,130,255,.25)"/><circle cx="280" cy="44" r="11" fill="rgba(180,130,255,.3)"/><circle cx="320" cy="42" r="13" fill="rgba(180,130,255,.28)"/><circle cx="350" cy="48" r="10" fill="rgba(180,130,255,.35)"/><line x1="60" y1="57" x2="60" y2="80" stroke="rgba(100,180,100,.3)" stroke-width="2"/><line x1="120" y1="59" x2="120" y2="80" stroke="rgba(100,180,100,.3)" stroke-width="2"/><line x1="200" y1="56" x2="200" y2="80" stroke="rgba(100,180,100,.3)" stroke-width="2"/><line x1="280" y1="55" x2="280" y2="80" stroke="rgba(100,180,100,.3)" stroke-width="2"/><line x1="350" y1="58" x2="350" y2="80" stroke="rgba(100,180,100,.3)" stroke-width="2"/></svg>
+ <div class="point">见晃村薰衣草田·玫瑰河</div>
+ <div class="point">🧪 亲子制作薰衣草纯露</div>
+ <div class="point">🍎 果园采摘</div>
+ <div class="point">六星街夜市</div>
+ <div class="card">
+  <div class="card-title">👧 亲子亮点</div>
+  <div class="card-body">孩子们亲手蒸馏薰衣草精油！比任何课外兴趣班都有趣</div>
+ </div>
+</div>
+
+<!-- SLIDE 6.5: FOREST PICNIC -->
+<div class="slide bg-forest">
+ <span class="tag tag-gold">🍽️ 特色体验</span>
+ <h2>丛林野餐 · 森林餐桌</h2>
+ <svg viewBox="0 0 400 140" style="width:100%;max-width:400px;margin:10px 0"><polygon points="50,90 80,30 110,90" fill="rgba(40,100,40,.4)"/><polygon points="100,90 140,15 180,90" fill="rgba(50,120,50,.35)"/><polygon points="170,90 200,40 230,90" fill="rgba(40,100,40,.4)"/><polygon points="240,90 275,20 310,90" fill="rgba(50,120,50,.35)"/><polygon points="300,90 330,45 360,90" fill="rgba(40,100,40,.4)"/><rect x="80" y="95" width="240" height="6" rx="3" fill="rgba(139,90,43,.3)"/><rect x="120" y="85" width="8" height="10" fill="rgba(139,90,43,.25)"/><rect x="270" y="85" width="8" height="10" fill="rgba(139,90,43,.25)"/><circle cx="160" cy="88" r="5" fill="rgba(255,200,50,.3)"/><circle cx="200" cy="86" r="6" fill="rgba(255,150,50,.25)"/><circle cx="240" cy="88" r="5" fill="rgba(255,200,50,.3)"/><rect x="0" y="100" width="400" height="40" fill="rgba(80,140,50,.15)" rx="4"/></svg>
+ <div style="font-size:17px;color:rgba(255,255,255,.85);line-height:2.2">
+  在天山云杉林间摆开长桌<br>
+  鲜花·桌布·咖啡·甜点<br>
+  阳光从树缝洒下来<br>
+  <span class="gold">孩子们在草地上跑·大人们喝咖啡聊天</span>
+ </div>
+ <div class="card">
+  <div class="card-title">📸 全程配备</div>
+  <div class="card-body">天幕+座椅+野餐垫 沿途随时可以搭起来<br>无人机航拍+单反跟拍 记录每一刻</div>
+ </div>
+</div>
+
+<!-- SLIDE 7: D5-6 -->
+<div class="slide bg-forest">
+ <span class="day-badge day-green">Day 5-6 · 6.27-28</span>
+ <h2>🏔️ 琼库什台<br><span style="font-size:16px;color:rgba(255,255,255,.5)">中国最美古村落 · 世界遗产</span></h2>
+ <div class="point">伊宁→琼库什台古村落</div>
+ <div class="point">日落丛林野餐🍽️ · 海蒂木屋</div>
+ <div class="point">日出 · 乌孙古道林间小溪骑马🐴</div>
+ <div class="point">原始森林徒步</div>
+ <div class="point">特克斯八卦城（无红绿灯的城市！）</div>
+ <div class="card">
+  <div class="card-title">🐴 这里的骑马最特别</div>
+  <div class="card-body">沿着林间小溪骑行，和赛湖草原骑马完全不同的体验</div>
+ </div>
+</div>
+
+<!-- SLIDE 8: D7 -->
+<div class="slide bg-snow">
+ <span class="day-badge day-green">Day 7 · 6.29</span>
+ <h2>🌲 库尔德宁<br><span style="font-size:16px;color:rgba(255,255,255,.5)">全球雪岭云杉最密集的地方</span></h2>
+ <div class="point">特克斯→库尔德宁</div>
+ <div class="point">绿野仙踪的童话梦境</div>
+ <div class="point">雪山与野花追踪</div>
+ <div class="point">十里画廊 · 云上草原</div>
+ <div class="card">
+  <div class="card-title">✨ 为什么加这个点</div>
+  <div class="card-body">原行程没有库尔德宁——导游说这是伊犁被低估的秘境，云杉林+雪山+花海，比那拉提更原始</div>
+ </div>
+</div>
+
+<!-- SLIDE 9: D8 -->
+<div class="slide bg-grass">
+ <span class="day-badge day-green">Day 8 · 6.30</span>
+ <h2>🌻 那拉提空中草原<br><span style="font-size:16px;color:rgba(255,255,255,.5)">世界四大草原之一</span></h2>
+ <div class="point">库尔德宁→那拉提</div>
+ <div class="point">空中草原 · 花海 · 雪山</div>
+ <div class="point">🐑 哈萨克族牧民家访</div>
+ <div class="point">打馕 · 挤羊奶 · 抱小羊</div>
+ <div class="point">那拉提日落晚霞</div>
+ <div class="card">
+  <div class="card-title">👨‍👩‍👧 亲子体验</div>
+  <div class="card-body">走进牧民毡房，孩子们学打馕、挤羊奶、抱小羊——不是表演，是真实的游牧生活</div>
+ </div>
+</div>
+
+<!-- SLIDE 10: D9-10 CHOICE -->
+<div class="slide bg-sunset">
+ <span class="tag tag-gold">⚠️ 选择时刻</span>
+ <h2>Day 9-10 你怎么走？</h2>
+ <div class="compare">
+  <div class="compare-card" style="border-color:rgba(198,162,74,.3)">
+   <h4>🛣️ 走独库（11天）</h4>
+   <p>D9 那拉提→盘龙古道→唐布拉<br>D10 百里画廊→独库公路→乌鲁木齐<br>D11 乌鲁木齐送机<br><br><span class="gold">多走1天 · 独库公路一生必走</span></p>
+  </div>
+  <div class="compare-card">
+   <h4>✈️ 不走独库（10天）</h4>
+   <p>D9 那拉提→伊宁（轻松一天）<br>D10 伊宁送机<br><br><span style="color:rgba(255,255,255,.5)">少1天 · 更轻松 · 伊宁飞</span></p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <div class="card-body" style="font-size:14px">💡 两条线路可以分开走！想走独库的从乌鲁木齐飞，不走的提前1天从伊宁飞。机票各订各的。</div>
+ </div>
+</div>
+
+<!-- SLIDE 11: ACTIVITIES -->
+<div class="slide bg-warm">
+ <span class="tag tag-gold">全含体验</span>
+ <h2>🎯 已包含的活动</h2>
+ <div class="act-grid">
+  <div class="act-item"><div class="icon">🐴</div><div class="name">草原野骑×2</div></div>
+  <div class="act-item"><div class="icon">⛵</div><div class="name">帆船逐浪</div></div>
+  <div class="act-item"><div class="icon">🌸</div><div class="name">薰衣草纯露</div></div>
+  <div class="act-item"><div class="icon">🍎</div><div class="name">果园采摘</div></div>
+  <div class="act-item"><div class="icon">🍽️</div><div class="name">丛林野餐</div></div>
+  <div class="act-item"><div class="icon">🐑</div><div class="name">牧民家访</div></div>
+  <div class="act-item"><div class="icon">📸</div><div class="name">无人机+单反</div></div>
+  <div class="act-item"><div class="icon">🏕️</div><div class="name">天幕露营</div></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <div class="card-title">🔥 可加项目</div>
+  <div class="card-body">滑翔伞 · 热气球 · 森林厨房¥680/人<br>需要的话提前告诉导游加进去</div>
+ </div>
+</div>
+
+<!-- SLIDE 12: PRICE -->
+<div class="slide bg-gold">
+ <span class="tag tag-gold">费用明细</span>
+ <h2>💰 报价</h2>
+ <div class="price-box">
+  <div class="price-row" style="font-size:13px;color:rgba(255,255,255,.5)"><span>费用包含：车+司机+门票+区间车+航拍+帆船+骑马×2+薰衣草+采摘+家访+天幕+领队</span></div>
+  <div style="margin-top:12px">
+   <div class="price-row"><span>🚐 房车 ¥3,000/天×11天×4台</span><span class="gold">¥132,000</span></div>
+   <div class="price-row"><span>🚗 奔驰 ¥2,100/天×11天×4台</span><span style="color:rgba(255,255,255,.5)">¥92,400</span></div>
+   <div class="price-row"><span>🚙 头等舱 ¥1,900/天×11天×4台</span><span style="color:rgba(255,255,255,.5)">¥83,600</span></div>
+  </div>
+  <div class="price-row price-total" style="margin-top:12px"><span>房车方案·人均</span><span>约 ¥9,400</span></div>
+  <div class="price-row" style="color:rgba(255,255,255,.5)"><span>奔驰方案·人均</span><span>约 ¥6,600</span></div>
+  <div class="price-row" style="color:rgba(255,255,255,.5)"><span>头等舱方案·人均</span><span>约 ¥5,970</span></div>
+ </div>
+ <div class="card">
+  <div class="card-title">❌ 不含</div>
+  <div class="card-body" style="font-size:13px">餐饮自理 · 往返机票 · 酒店（我们有会员自己订）</div>
+ </div>
+</div>
+
+<!-- SLIDE 13: HOTEL -->
+<div class="slide bg-night">
+ <span class="tag tag-white">酒店说明</span>
+ <h2>🏨 酒店我们自己订</h2>
+ <div style="font-size:15px;color:rgba(255,255,255,.75);line-height:2.2">
+  我们团里有<span class="gold">万豪·凯悦·IHG高级会员</span><br>
+  用会员价+积分订更划算<br><br>
+  <span class="gold">赛里木湖</span> → 万豪AC / 凯悦逸扉<br>
+  <span class="gold">温泉县</span> → 导游推荐顶奢温泉酒店<br>
+  <span class="gold">伊宁</span> → 洲际酒店<br>
+  <span class="gold">那拉提</span> → 英迪格酒店<br>
+  <span class="gold">其他站</span> → 导游推荐当地排名前三
+ </div>
+</div>
+
+<!-- SLIDE 14: CTA -->
+<div class="slide bg-end">
+ <span class="emoji-big">🏔️</span>
+ <h1>一起出发！</h1>
+ <h3>2026年6月23日 · 乌鲁木齐见</h3>
+ <div style="font-size:16px;color:rgba(255,255,255,.7);line-height:2.2;margin-top:16px">
+  ✅ 确认是否参加<br>
+  ✅ 选车型：房车¥3000 / 奔驰¥2100 / 头等舱¥1900<br>
+  ✅ 选择：走独库11天 or 不走10天<br>
+  ✅ 你家几大几小·需要几间房<br>
+  ✅ 有没有特殊需求（儿童座椅等）<br><br>
+  <span class="gold" style="font-size:18px;font-weight:900">请在群里回复以上信息 📲</span>
+ </div>
+</div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+ <button class="nav-btn nav-prev" onclick="go(-1)">← 上一页</button>
+ <div class="nav-dots" id="dots"></div>
+ <button class="nav-btn nav-next" onclick="go(1)">下一页 →</button>
+</div>
+
+<script>
+var cur=0;
+var slides=document.querySelectorAll('.slide');
+var total=slides.length;
+var dots=document.getElementById('dots');
+var startX=0;
+
+// Create dots
+for(var i=0;i<total;i++){
+ var d=document.createElement('div');
+ d.className='dot'+(i===0?' on':'');
+ d.setAttribute('data-i',i);
+ d.onclick=function(){go(parseInt(this.getAttribute('data-i'))-cur)};
+ dots.appendChild(d);
+}
+
+function go(delta){
+ var next=cur+delta;
+ if(next<0||next>=total)return;
+ slides[cur].className=slides[cur].className.replace(' active',' prev');
+ setTimeout(function(){slides[cur-delta>=0?cur-delta:0].className=slides[cur-delta>=0?cur-delta:0].className.replace(' prev','')},600);
+ cur=next;
+ slides[cur].className+=' active';
+ // Update dots
+ var ds=dots.querySelectorAll('.dot');
+ for(var i=0;i<ds.length;i++)ds[i].className=i===cur?'dot on':'dot';
+ document.getElementById('pageNum').textContent=(cur+1)+' / '+total;
+}
+
+// Touch/swipe
+document.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){
+ var diff=startX-e.changedTouches[0].clientX;
+ if(Math.abs(diff)>50){diff>0?go(1):go(-1)}
+},{passive:true});
+
+// Keyboard
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key===' ')go(1);
+ if(e.key==='ArrowLeft')go(-1);
+});
+</script>
+</body>
+</html>
